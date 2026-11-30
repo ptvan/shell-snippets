@@ -262,6 +262,9 @@ gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=/ebook -dNOPAUSE -dQ
 # convert from Markdown to iPython notebook
 pandoc input.md -o output.ipynb
 
+# convert from Markdown to PDF, specifying fonts
+pandoc input.md -o output.pdf --pdf-engine=xelatex -V mainfont="Arial Unicode MS" -V monofont="Menlo"
+
 # convert from plain text to DOCX
 pandoc -s input.txt -o output.docx
 
