@@ -1,8 +1,8 @@
 ################
 # AWS LAMBDA
 ################
-# get accessible Lambda functions from JSON output
-aws lambda list-functions | grep FunctionName
+# get accessible Lambda functions in human-readable text
+aws lambda --profile myprofile list-functions --query 'Functions[*].FunctionArn' --output text | tr '\t' '\n'
 
 ################
 # AWS S3
@@ -49,8 +49,14 @@ aws ecr describe-images --repository-name docker.mycompany.com/my_ecr_repo/prod 
 --query 'sort_by(imageDetails,& imagePushedAt)[*].imageTags[0]' --output yaml \
 | tail -n 3 | awk -F'- ' '{print $2}'
 
-## attach a new (unformatted) EC2 volume to an EC2 instance
-## https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html
+## create a new (unformatted) EBS volume, size is GB
+aws ec2 create-volume \
+    --volume-type gp3 \
+    --size 100 \
+    --availability-zone us-east-1a
+
+## attach a new (unformatted) EBS volume to an EC2 instance
+# https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html
 # 1. list all volumes (/dev/xvdf is the new volume in this example)
 lsblk volumes
 
