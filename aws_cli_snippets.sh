@@ -4,6 +4,19 @@
 # get accessible Lambda functions in human-readable text
 aws lambda --profile myprofile list-functions --query 'Functions[*].FunctionArn' --output text | tr '\t' '\n'
 
+#############
+# AWS BATCH
+#############
+# list job queues
+aws batch --profile myprofile describe-job-queues --query "jobQueues[*].jobQueueArn" --output table
+
+# find latest failed job in a specific queue
+aws batch --profile myprofile list-jobs \
+  --job-queue my-job-queue-36c7548d-547a-5e5b-afe7-00e2683a23d8 \
+  --job-status FAILED \
+  --query 'sort_by(jobSummaryList, &stoppedAt)[-10:] | reverse(@)' \
+  --output table
+
 ################
 # AWS S3
 ################

@@ -179,7 +179,7 @@ cat <(printf "name\taddress\tcity\tstate\tzipcode\tcountry\n") raw.tsv > demogra
 mlr --tsv cut -f sseqid,sstart,send hg38_raw_BLAST.tsv > hg38_hits.bed
 
 # list unique entries in a column
-mlr --tsv cut -f sseqid hg38_raw_BLAST.tsv | uniq
+mlr --tsv cut -f sseqid hg38_raw_BLAST.tsv | sort | uniq
 
 # filter using partial string match 
 mlr --tsv filter '$sseqid =~ "^(chr13|chr14|chr15|chr21|chr22)$"' hg38_raw_BLAST.tsv > hg38_BLAST_acrocentric_chroms.tsv

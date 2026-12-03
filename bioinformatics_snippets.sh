@@ -206,10 +206,13 @@ bcftools view -r chr20:1-200000 -s NA20818,NA20819 filename.vcf.gz
 # printing out only the chr info:
 bcftools query -f '%CHROM\n' filename.vcf
 
-# printing out snps from file:
+# tabulate variants by type
+bcftools query -f '%TYPE\n' filename.vcf.gz | sort | uniq -c
+
+# printing out SNPs from file:
 bcftools view -v snps filename.vcf.gz 
 
-# printing out only multiallelic snps:
+# printing out only multiallelic SNPs:
 bcftools view -m3 -v snps filename.vcf.gz
 
 # printing out missing (uncalled) genotypes:
