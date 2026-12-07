@@ -54,6 +54,10 @@ tree -haD
 grep -rI "super secret string" .
 grep -rI --exclude-dir=.git "don't look for me in git commits and logs" .
 
+# return only the *FIRST* match in file, and the line it's on:
+grep -m 1 -n "All_Reads.fr_count" alignment-1203_insert_size_metrics.txt
+ 
+
 ##### FILE HANDLING
 
 # process a batch of files, in this case converting PGM > JPEG
