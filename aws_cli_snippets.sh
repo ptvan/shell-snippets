@@ -17,6 +17,13 @@ aws batch --profile myprofile list-jobs \
   --query 'sort_by(jobSummaryList, &stoppedAt)[-10:] | reverse(@)' \
   --output table
 
+#############
+# AWS LOGS
+############
+
+# list accessible logs 
+aws logs --profile myprofile describe-log-groups --log-group-name-prefix "/aws/lambda/"
+
 ################
 # AWS S3
 ################
