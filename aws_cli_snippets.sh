@@ -1,3 +1,11 @@
+###################
+# CREDENTIALS
+###################
+# export AWS credentials as environmental variables
+# which are then accessible as ${AWS_ACCESS_KEY_ID},
+# ${AWS_SECRET_ACCESS_KEY} and ${AWS_SESSION_TOKEN}
+eval $(aws configure export-credentials --profile myprofile --format env)
+
 ################
 # AWS LAMBDA
 ################
@@ -58,18 +66,24 @@ aws s3 ls --summarize --human-readable --recursive s3://path/to/my/folder/
 aws s3 cp s3://path/to/my/fastq.gz - | gzip -d - |  head -4
 
 ################
-# AWS EC2/ECR
+# AWS ECR/EC2
 ################
-
-# list all instances names, public IP address and status
-aws ec2 describe-instances --query "Reservations[*].Instances[*].{PublicIP:PublicIpAddress,Name:Tags[?Key=='Name']|[0].Value,Status:State.Name}"
-
 # shows the latest 3 Docker images hosted on ECR
 aws ecr describe-images --repository-name docker.mycompany.com/my_ecr_repo/prod \
 --query 'sort_by(imageDetails,& imagePushedAt)[*].imageTags[0]' --output yaml \
 | tail -n 3 | awk -F'- ' '{print $2}'
 
-## create a new (unformatted) EBS volume, size is GB
+# list all accessible instances names, private IP address and status
+aws ec2 describe-instances \
+--query "Reservations[*].Instances[*].{Name:Tags[?Key=='Name']|[0].Value,ID:InstanceId,Type:InstanceType,State:State.Name,PrivateIP:PrivateIpAddress}" \
+  --output table
+
+aws ec2 --profile development describe-volumes \
+    --filters Name=attachment.instance-id,Values=i-1234567890abcdef \
+    --query "Volumes[*].VolumeId" \                 
+    --output text
+
+## create a new (unformatted) EBS volume, size is in GB
 aws ec2 create-volume \
     --volume-type gp3 \
     --size 100 \
