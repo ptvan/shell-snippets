@@ -263,6 +263,9 @@ gs -dNOPAUSE -dBATCH -sDEVICE=jpeg -r96 -sOutputFile='page-%00d.jpg' input.pdf
 gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=/ebook -dNOPAUSE -dQUIET -dBATCH -sOutputFile=out_compressed.pdf -c "[ /Title (Document Title) /DOCINFO pdfmark" -f input.pdf
 
 ##### Pandoc
+# list installed fonts that support math symbols
+fc-list :charset=222b family | sort -u
+
 # convert from Markdown to iPython notebook
 pandoc input.md -o output.ipynb
 
@@ -274,10 +277,10 @@ pandoc paper.md \
   -V geometry:margin=1in \
   -V mainfont="Arial Unicode MS" \
   -V monofont="Menlo" \
+  -V mathfont="Noto Sans Math" \
   -o output.pdf
 
 # page and margin control
-pandoc input.md -o output.pdf -V geometry:margin=1in 
 pandoc input.md -o output.pdf -V geometry:"top=2cm, bottom=1.5cm, left=1cm, right=1cm" 
 pandoc input.md -o output.pdf -V geometry:"a4paper, margin=2.5cm"
 
