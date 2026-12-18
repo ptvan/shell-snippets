@@ -266,8 +266,8 @@ gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=/ebook -dNOPAUSE -dQ
 # list installed fonts that support math symbols
 fc-list :charset=222b family | sort -u
 
-# convert from Markdown to iPython notebook
-pandoc input.md -o output.ipynb
+# list fonts used in a PDF (requires https://poppler.freedesktop.org/)
+pdffonts my_document.pdf
 
 # convert from Markdown to PDF, using Unicode+math fonts, includes citations
 pandoc paper.md \
@@ -283,6 +283,9 @@ pandoc paper.md \
 # page and margin control
 pandoc input.md -o output.pdf -V geometry:"top=2cm, bottom=1.5cm, left=1cm, right=1cm" 
 pandoc input.md -o output.pdf -V geometry:"a4paper, margin=2.5cm"
+
+# convert from Markdown to iPython notebook
+pandoc input.md -o output.ipynb
 
 # convert from plain text to DOCX
 pandoc -s input.txt -o output.docx
